@@ -1,0 +1,439 @@
+Enter password: ****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 17
+Server version: 26.10.0 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> -- PROJECT - 2: DATA TRANSFORMER
+Query OK, 0 rows affected (0.009 sec)
+
+mysql>
+mysql> -- CREATE DATABASE
+Query OK, 0 rows affected (0.004 sec)
+
+mysql> CREATE DATABASE IF NOT EXISTS DataTransformer;
+Query OK, 1 row affected (0.543 sec)
+
+mysql> USE DataTransformer;
+Database changed
+mysql>
+mysql> DROP TABLE IF EXISTS Orders;
+Query OK, 0 rows affected, 1 warning (0.096 sec)
+
+mysql> DROP TABLE IF EXISTS Customers;
+Query OK, 0 rows affected, 1 warning (0.047 sec)
+
+mysql> DROP TABLE  if EXISTS Employees;
+Query OK, 0 rows affected, 1 warning (0.043 sec)
+
+mysql>
+mysql> -- 1. CREATE CUSTOMER TABLE
+Query OK, 0 rows affected (0.003 sec)
+
+mysql> CREATE TABLE Customers (
+    ->     CustomerID INT PRIMARY KEY AUTO_INCREMENT ,
+    ->     FirstName VARCHAR(30) NOT NULL ,
+    ->     LastName VARCHAR(30) NOT NULL ,
+    ->     Email VARCHAR(30) NOT NULL ,
+    ->     RegistrationDate DATE  NOT NULL
+    -> );
+Query OK, 0 rows affected (0.466 sec)
+
+mysql>
+mysql> INSERT INTO Customers
+    -> (CustomerID, FirstName, LastName, Email, RegistrationDate) VALUES
+    -> (1, 'John', 'Doe', 'john.doe@gmail.com', '2025-03-15'),
+    -> (2, 'Jane', 'Smith', 'jane.smith@gmail.com', '2024-04-10'),
+    -> (3, 'Princy', 'Pansuriya', 'princy.pansuriya@gmail.com', '2023-01-12'),
+    -> (4, 'Kunal', 'Vaghela', 'kunal.vaghela@gmail.com', '2022-04-01');
+Query OK, 4 rows affected (0.102 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> -- 2. CREATE ORDERS TABLE
+Query OK, 0 rows affected (0.005 sec)
+
+mysql> CREATE TABLE Orders (
+    ->     OrderID INT PRIMARY KEY ,
+    ->     CustomerID INT NOT NULL,
+    ->     OrderDate DATE NOT NULL,
+    ->     TotalAmount DECIMAL(10,2),
+    ->     FOREIGN KEY (CustomerID) REFERENCES Customers (CustomerID)
+    -> );
+Query OK, 0 rows affected (0.393 sec)
+
+mysql>
+mysql> INSERT INTO Orders
+    -> (OrderID, CustomerID, OrderDate, TotalAmount) VALUES
+    -> (101, 1, '2026-02-08', 150.50 ),
+    -> (102, 2, '2026-05-15', 200.50),
+    -> (103, 3, '2025-04-20', 1200.00),
+    -> (104, 4, '2024-12-10', 500.50);
+Query OK, 4 rows affected (0.139 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> -- 3. CREATE EMPLOYEES TABLE
+Query OK, 0 rows affected (0.026 sec)
+
+mysql> CREATE TABLE Employees (
+    ->     EmployeeID INT PRIMARY KEY AUTO_INCREMENT,
+    ->     FirstName VARCHAR(30) NOT NULL,
+    ->     LastName VARCHAR(30) NOT NULL,
+    ->     Department VARCHAR(30) NOT NULL,
+    ->     HireDate DATE NOT NULL,
+    ->     Salary DECIMAL(10,2) NOT NULL
+    -> );
+Query OK, 0 rows affected (0.317 sec)
+
+mysql>
+mysql> INSERT INTO Employees
+    -> (EmployeeID, FirstName, LastName, Department, HireDate, Salary) VALUES
+    -> (1, 'Mark', 'Johnson', 'Sales', '2020-01-05', 50000.00),
+    -> (2, 'Rahul', 'Verma', 'IT', '2022-06-10', 55000.00),
+    -> (3, 'Kajal', 'Mehta', 'Finance', '2023-02-15', 60000.00),
+    -> (4, 'Priya', 'Shingh', 'HR', '2024-04-10', 40000.00
+    -> );
+Query OK, 4 rows affected (0.060 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> SELECT * FROM Customers;
++------------+-----------+-----------+----------------------------+------------------+
+| CustomerID | FirstName | LastName  | Email                      | RegistrationDate |
++------------+-----------+-----------+----------------------------+------------------+
+|          1 | John      | Doe       | john.doe@gmail.com         | 2025-03-15       |
+|          2 | Jane      | Smith     | jane.smith@gmail.com       | 2024-04-10       |
+|          3 | Princy    | Pansuriya | princy.pansuriya@gmail.com | 2023-01-12       |
+|          4 | Kunal     | Vaghela   | kunal.vaghela@gmail.com    | 2022-04-01       |
++------------+-----------+-----------+----------------------------+------------------+
+4 rows in set (0.009 sec)
+
+mysql> SELECT * FROM Orders;
++---------+------------+------------+-------------+
+| OrderID | CustomerID | OrderDate  | TotalAmount |
++---------+------------+------------+-------------+
+|     101 |          1 | 2026-02-08 |      150.50 |
+|     102 |          2 | 2026-05-15 |      200.50 |
+|     103 |          3 | 2025-04-20 |     1200.00 |
+|     104 |          4 | 2024-12-10 |      500.50 |
++---------+------------+------------+-------------+
+4 rows in set (0.007 sec)
+
+mysql> SELECT * FROM Employees;
++------------+-----------+----------+------------+------------+----------+
+| EmployeeID | FirstName | LastName | Department | HireDate   | Salary   |
++------------+-----------+----------+------------+------------+----------+
+|          1 | Mark      | Johnson  | Sales      | 2020-01-05 | 50000.00 |
+|          2 | Rahul     | Verma    | IT         | 2022-06-10 | 55000.00 |
+|          3 | Kajal     | Mehta    | Finance    | 2023-02-15 | 60000.00 |
+|          4 | Priya     | Shingh   | HR         | 2024-04-10 | 40000.00 |
++------------+-----------+----------+------------+------------+----------+
+4 rows in set (0.011 sec)
+
+mysql>
+mysql> -- =============================================================
+Query OK, 0 rows affected (0.005 sec)
+
+mysql> -- QUERIES- 1 TO 9 - JOINS, SUBQUERY, DATE
+Query OK, 0 rows affected (0.006 sec)
+
+mysql> -- =============================================================
+Query OK, 0 rows affected (0.004 sec)
+
+mysql>
+mysql> -- 1. INNER JOIN:
+Query OK, 0 rows affected (0.007 sec)
+
+mysql> SELECT Customers.FirstName, Customers.LastName, Orders.OrderID, Orders.TotalAmount
+    -> FROM Customers
+    -> INNER JOIN Orders ON Customers.CustomerID = Orders.CustomerID;
++-----------+-----------+---------+-------------+
+| FirstName | LastName  | OrderID | TotalAmount |
++-----------+-----------+---------+-------------+
+| John      | Doe       |     101 |      150.50 |
+| Jane      | Smith     |     102 |      200.50 |
+| Princy    | Pansuriya |     103 |     1200.00 |
+| Kunal     | Vaghela   |     104 |      500.50 |
++-----------+-----------+---------+-------------+
+4 rows in set (0.009 sec)
+
+mysql>
+mysql> -- 2. LEFT JOIN:
+Query OK, 0 rows affected (0.006 sec)
+
+mysql> SELECT Customers.FirstName, Orders.OrderID, Orders.TotalAmount
+    -> FROM Customers
+    -> LEFT JOIN Orders ON Customers.CustomerID = Orders.CustomerID;
++-----------+---------+-------------+
+| FirstName | OrderID | TotalAmount |
++-----------+---------+-------------+
+| John      |     101 |      150.50 |
+| Jane      |     102 |      200.50 |
+| Princy    |     103 |     1200.00 |
+| Kunal     |     104 |      500.50 |
++-----------+---------+-------------+
+4 rows in set (0.025 sec)
+
+mysql>
+mysql> -- 3. RIGHT JOIN:
+Query OK, 0 rows affected (0.007 sec)
+
+mysql> SELECT Customers.FirstName, Orders.OrderID, Orders.TotalAmount
+    -> FROM Customers
+    -> RIGHT JOIN Orders ON Customers.CustomerID = Orders.CustomerID;
++-----------+---------+-------------+
+| FirstName | OrderID | TotalAmount |
++-----------+---------+-------------+
+| John      |     101 |      150.50 |
+| Jane      |     102 |      200.50 |
+| Princy    |     103 |     1200.00 |
+| Kunal     |     104 |      500.50 |
++-----------+---------+-------------+
+4 rows in set (0.006 sec)
+
+mysql>
+mysql> -- 4. FULL OUTER JOIN:
+Query OK, 0 rows affected (0.007 sec)
+
+mysql> SELECT Customers.FirstName, Orders.OrderID FROM Customers
+    -> LEFT JOIN Orders ON Customers.CustomerID = Orders.CustomerID
+    -> UNION
+    -> SELECT Customers.FirstName, Orders.OrderID FROM Customers
+    -> RIGHT JOIN Orders ON Customers.CustomerID = Orders.CustomerID;
++-----------+---------+
+| FirstName | OrderID |
++-----------+---------+
+| John      |     101 |
+| Jane      |     102 |
+| Princy    |     103 |
+| Kunal     |     104 |
++-----------+---------+
+4 rows in set (0.026 sec)
+
+mysql>
+mysql> -- 5. SUBQUERY:
+Query OK, 0 rows affected (0.006 sec)
+
+mysql> SELECT FirstName, LastName FROM Customers
+    -> WHERE CustomerID IN (SELECT CustomerID FROM Orders WHERE TotalAmount > (SELECT AVG(TotalAmount) FROM Orders));
++-----------+-----------+
+| FirstName | LastName  |
++-----------+-----------+
+| Princy    | Pansuriya |
++-----------+-----------+
+1 row in set (0.041 sec)
+
+mysql>
+mysql> -- 6. SUBQUERY:
+Query OK, 0 rows affected (0.004 sec)
+
+mysql> SELECT FirstName, LastName, Salary FROM Employees
+    -> WHERE Salary > (SELECT AVG(Salary) FROM Employees);
++-----------+----------+----------+
+| FirstName | LastName | Salary   |
++-----------+----------+----------+
+| Rahul     | Verma    | 55000.00 |
+| Kajal     | Mehta    | 60000.00 |
++-----------+----------+----------+
+2 rows in set (0.010 sec)
+
+mysql>
+mysql> -- 7. YEAR AND MONTH:
+Query OK, 0 rows affected (0.003 sec)
+
+mysql> SELECT OrderID, YEAR(OrderDate) AS OrderYear, MONTH(OrderDate) AS OrderMonth FROM Orders;
++---------+-----------+------------+
+| OrderID | OrderYear | OrderMonth |
++---------+-----------+------------+
+|     101 |      2026 |          2 |
+|     102 |      2026 |          5 |
+|     103 |      2025 |          4 |
+|     104 |      2024 |         12 |
++---------+-----------+------------+
+4 rows in set (0.050 sec)
+
+mysql>
+mysql> -- 8. DIFFERENCE IN DAYS
+Query OK, 0 rows affected (0.005 sec)
+
+mysql> SELECT OrderID, DATEDIFF(CURDATE(), OrderDate) AS DaysAgo FROM Orders;
++---------+---------+
+| OrderID | DaysAgo |
++---------+---------+
+|     101 |     306 |
+|     102 |     210 |
+|     103 |     600 |
+|     104 |     731 |
++---------+---------+
+4 rows in set (0.016 sec)
+
+mysql>
+mysql> -- 9. DATE IN DD-MMM-YYYY FORMAT:
+Query OK, 0 rows affected (0.002 sec)
+
+mysql> SELECT OrderID, DATE_FORMAT(OrderDate, '%d-%b-%Y') AS FormattedDate FROM Orders;
++---------+---------------+
+| OrderID | FormattedDate |
++---------+---------------+
+|     101 | 08-Feb-2026   |
+|     102 | 15-May-2026   |
+|     103 | 20-Apr-2025   |
+|     104 | 10-Dec-2024   |
++---------+---------------+
+4 rows in set (0.034 sec)
+
+mysql>
+mysql> -- ==========================================
+Query OK, 0 rows affected (0.002 sec)
+
+mysql> -- QUERIES 10 TO 17 - STRING, WINDOW, CASE
+Query OK, 0 rows affected (0.004 sec)
+
+mysql> -- ==========================================
+Query OK, 0 rows affected (0.002 sec)
+
+mysql>
+mysql> -- 10. FULL NAME
+Query OK, 0 rows affected (0.003 sec)
+
+mysql> SELECT CONCAT(FirstName, ' ', LastName) AS FullName FROM Customers;
++------------------+
+| FullName         |
++------------------+
+| John Doe         |
+| Jane Smith       |
+| Princy Pansuriya |
+| Kunal Vaghela    |
++------------------+
+4 rows in set (0.004 sec)
+
+mysql>
+mysql> -- 11. REPLACE STRING
+Query OK, 0 rows affected (0.003 sec)
+
+mysql> SELECT REPLACE(FirstName, 'John', 'Jonathan') AS UpdatedName FROM Customers;
++-------------+
+| UpdatedName |
++-------------+
+| Jonathan    |
+| Jane        |
+| Princy      |
+| Kunal       |
++-------------+
+4 rows in set (0.004 sec)
+
+mysql>
+mysql> -- 12. UPPER / LOWER
+Query OK, 0 rows affected (0.004 sec)
+
+mysql> SELECT UPPER(FirstName) AS FirstName_Caps, LOWER(LastName) AS LastName_Small FROM Customers;
++----------------+----------------+
+| FirstName_Caps | LastName_Small |
++----------------+----------------+
+| JOHN           | doe            |
+| JANE           | smith          |
+| PRINCY         | pansuriya      |
+| KUNAL          | vaghela        |
++----------------+----------------+
+4 rows in set (0.043 sec)
+
+mysql>
+mysql> -- 13. TRIM
+Query OK, 0 rows affected (0.004 sec)
+
+mysql> SELECT TRIM(Email) AS CleanEmail FROM Customers;
++----------------------------+
+| CleanEmail                 |
++----------------------------+
+| john.doe@gmail.com         |
+| jane.smith@gmail.com       |
+| princy.pansuriya@gmail.com |
+| kunal.vaghela@gmail.com    |
++----------------------------+
+4 rows in set (0.014 sec)
+
+mysql>
+mysql> -- 14. RUNNING TOTAL - WINDOW FUNCTION
+Query OK, 0 rows affected (0.004 sec)
+
+mysql> SELECT OrderID, TotalAmount,
+    -> SUM(TotalAmount) OVER (ORDER BY OrderDate) AS RunningTotal
+    -> FROM Orders;
++---------+-------------+--------------+
+| OrderID | TotalAmount | RunningTotal |
++---------+-------------+--------------+
+|     104 |      500.50 |       500.50 |
+|     103 |     1200.00 |      1700.50 |
+|     101 |      150.50 |      1851.00 |
+|     102 |      200.50 |      2051.50 |
++---------+-------------+--------------+
+4 rows in set (0.032 sec)
+
+mysql>
+mysql> -- 15. RANK
+Query OK, 0 rows affected (0.004 sec)
+
+mysql> SELECT OrderID, TotalAmount,
+    -> RANK() OVER (ORDER BY TotalAmount DESC) AS OrderRank
+    -> FROM Orders;
++---------+-------------+-----------+
+| OrderID | TotalAmount | OrderRank |
++---------+-------------+-----------+
+|     103 |     1200.00 |         1 |
+|     104 |      500.50 |         2 |
+|     102 |      200.50 |         3 |
+|     101 |      150.50 |         4 |
++---------+-------------+-----------+
+4 rows in set (0.015 sec)
+
+mysql>
+mysql> -- 16. DISCOUNT - CASE
+Query OK, 0 rows affected (0.003 sec)
+
+mysql> SELECT OrderID, TotalAmount,
+    -> CASE
+    ->     WHEN TotalAmount > 1000 THEN '10% off'
+    ->     WHEN TotalAmount > 500 THEN '5% off'
+    ->     ELSE 'No Discount'
+    -> END AS Discount
+    -> FROM Orders;
++---------+-------------+-------------+
+| OrderID | TotalAmount | Discount    |
++---------+-------------+-------------+
+|     101 |      150.50 | No Discount |
+|     102 |      200.50 | No Discount |
+|     103 |     1200.00 | 10% off     |
+|     104 |      500.50 | 5% off      |
++---------+-------------+-------------+
+4 rows in set (0.006 sec)
+
+mysql>
+mysql> -- 17. SALARY - CASE
+Query OK, 0 rows affected (0.004 sec)
+
+mysql> SELECT FirstName, LastName, Salary,
+    -> CASE
+    ->     WHEN Salary >= 55000 THEN 'High'
+    ->     WHEN Salary >= 50000 THEN 'Medium'
+    ->     ELSE 'Low'
+    -> END AS SalaryCategory
+    -> FROM Employees;
++-----------+----------+----------+----------------+
+| FirstName | LastName | Salary   | SalaryCategory |
++-----------+----------+----------+----------------+
+| Mark      | Johnson  | 50000.00 | Medium         |
+| Rahul     | Verma    | 55000.00 | High           |
+| Kajal     | Mehta    | 60000.00 | High           |
+| Priya     | Shingh   | 40000.00 | Low            |
++-----------+----------+----------+----------------+
+4 rows in set (0.008 sec)
+
+mysql>
